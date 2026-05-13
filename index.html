@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1942 Style Retro Shooter</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas" width="600" height="800"></canvas>
+        <div id="ui-layer">
+            <div id="start-screen" class="screen active">
+                <h1>1942 RETRO</h1>
+                <p>Press SPACE to Start</p>
+                <div class="instructions">
+                    <p>Controls:</p>
+                    <p>Arrow Keys - Move</p>
+                    <p>Spacebar - Shoot</p>
+                    <p>Z Key - Bomb (Special)</p>
+                </div>
+            </div>
+            <div id="game-over-screen" class="screen hidden">
+                <h1>GAME OVER</h1>
+                <p>Final Score: <span id="final-score">0</span></p>
+                <p>Press SPACE to Restart</p>
+            </div>
+            <div id="clear-screen" class="screen hidden">
+                <h1>MISSION ACCOMPLISHED</h1>
+                <p>All Stages Cleared!</p>
+                <p>Final Score: <span id="clear-score">0</span></p>
+                <p>Press SPACE to Restart</p>
+            </div>
+            <div id="hud" class="hidden">
+                <div class="hud-top">
+                    <div class="score">SCORE: <span id="score">0</span></div>
+                    <div class="stage">STAGE <span id="stage">1</span></div>
+                    <div class="lives">LIVES: <span id="lives">3</span></div>
+                    <div class="bombs">BOMBS: <span id="bombs">3</span></div>
+                </div>
+                <div id="boss-health-container" class="hidden">
+                    <div id="boss-name">BOSS</div>
+                    <div class="health-bar-bg">
+                        <div id="boss-health-bar"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>

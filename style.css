@@ -1,0 +1,140 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #111;
+    color: #fff;
+    font-family: 'Press Start 2P', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#game-container {
+    position: relative;
+    width: 600px;
+    height: 800px;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+    border: 4px solid #333;
+    border-radius: 8px;
+    background-color: #001133;
+}
+
+canvas {
+    display: block;
+    image-rendering: pixelated;
+}
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.75);
+    text-align: center;
+    transition: opacity 0.3s;
+}
+
+.screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+    display: none;
+}
+
+.screen h1 {
+    font-size: 48px;
+    color: #ffd700;
+    text-shadow: 4px 4px 0 #cc0000;
+    margin-bottom: 40px;
+    animation: blink 1.5s infinite;
+}
+
+.screen p {
+    font-size: 16px;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.instructions {
+    margin-top: 50px;
+    color: #00ffff;
+    font-size: 14px;
+    line-height: 2;
+}
+
+#hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+#hud.hidden {
+    display: none;
+}
+
+.hud-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    text-shadow: 2px 2px 0 #000;
+    margin-bottom: 20px;
+}
+
+#boss-health-container {
+    width: 100%;
+    text-align: center;
+    margin-top: 10px;
+}
+
+#boss-name {
+    color: #ff3333;
+    font-size: 14px;
+    margin-bottom: 8px;
+    text-shadow: 2px 2px 0 #000;
+    animation: blink 0.5s infinite;
+}
+
+.health-bar-bg {
+    width: 100%;
+    height: 20px;
+    background-color: rgba(255, 0, 0, 0.3);
+    border: 2px solid #fff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#boss-health-bar {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff0000, #ff9900);
+    transition: width 0.1s linear;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+}
